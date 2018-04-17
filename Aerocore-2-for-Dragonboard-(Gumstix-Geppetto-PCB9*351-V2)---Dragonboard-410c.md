@@ -35,6 +35,8 @@ Extract the file and simply run when you have a SD card (minimum 2G) plugged in 
 ```
 $ sudo dd if=<name of the image.rpi-sdimg> of=<location of the SD card> bs=4M && sync
 ```
+Note: change ```<name of the image.rpi-sdimg>``` accordingly, ex: gumstix-xfce-image-raspberrypi-cm3.rpi-sdimg
+
 Note: change ```<location of the SD card>``` according to your machine, ex: /dev/sdx
 
 Note: To enable SD card boot, turn on the “SD BOOT” at S6 locate at the back of the dragonboard
@@ -55,6 +57,4 @@ Now, run the script as below and follow the instruction in console:
 $ ./cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 ```
 This script is an example gstreamer code that have options to use either one of the camera or both cameras with H264 encoding and UDP stream.
-
-
 

@@ -2,7 +2,9 @@
 [Desktopimage]:https://gumstix-yocto.s3.amazonaws.com/2018-04-09/dragonboard-410c/morty/gumstix-xfce-image-dragonboard-410c.sdcard.xz
 [DBcamerascript]:https://drive.google.com/uc?export=download&id=1XQAiTF1gGlmjgFAIcayhgns2ZRnTGVLO
 [gumstix-ov5640.dtsi]:https://drive.google.com/uc?export=download&id=1OST-i7YEL2dFJI9XOi923g5PxTiydT_X
-
+[gumstix-dragonboard.dts]:https://drive.google.com/uc?export=download&id=1IRGN0gAe8RDCGcHbKh4gYdciXqLHcZ
+[touchscreenribbonconnection]:https://drive.google.com/uc?export=download&id=1MxzTuzKVY6Ow0QLZNe9Zwv8ggt1N5Oa8
+[DSIconnection]:https://drive.google.com/uc?export=download&id=1UqQDlGw09q8Ule2mU_YBv40ZpUbamQrk
 # Aerocore 2 for Dragonboard (Gumstix Geppetto PCB9*351 V2) + Dragonboard 410c
 
 ## Get Software Ready - Prepare SD card
@@ -31,6 +33,8 @@ On this board, there are two CSI (camera) connectors shown with a red square on 
 #### Option 1: Connect Two Camera (Default) (Recommended for new users) 
 Notice, make sure connect the **both** OV5640 camera with the correct orientation as shown above. There is also an arrow next to each of the connector indicate the direction of the camera module.
 #### Option 2: Connect One Camera (for advance users)
+******ignore Option 2 if you choose Option 1***
+
 Since the kernel device tree is preset to probe both of the cameras and the camera subsystem on dragonboard would fail if only detect one of the camera node. 
 
 To make it work with one camera, modify the device tree, basically disable one of the node you are not using.
@@ -76,13 +80,54 @@ Snap a dragonboard-410c on the back of the board, connect and align both the hig
 ### Connect Power
 There are two choice to power up the Aerocore, either connect the power connector on the aerocore, or power up the dragonboard through the on board power barrel.
 ### Connect Console/Touchscreen/HDMI
-To have the **Console**, connect the USB-B connector locate at the top-left corner of the board (orientation refers to the picture above), also labeled as “96 CONSOLE”.
+###### To have the **Console**
+Connect the USB-B connector locate at the top-left corner of the board (orientation refers to the picture above), also labeled as “96 CONSOLE”.
 
-To have the **Touchscreen**, connect the ribbon cable like the picture shown below **TODO**.
+###### To have the **Touchscreen**
+Connect the ribbon cable like the picture shown below 
+![alt text][touchscreenribbonconnection]
+![alt text][DSIconnection]
+###### To have the **HDMI**
+Since Gumstix have a DSI touch screen available and the device tree is defaultly setup to connect the DSI port to the DSI connector instead of the HDMI. So, sadly, HDMI is not working with the Gumstix Yocto Image
 
-Since Gumstix have a DSI touch screen available and the device tree is setup to connect the DSI port to the DSI connector instead of the HDMI. So, sadly, HDMI is not working with the Gumstix Yocto Image
+Modify the device tree, to disable the DSI touch screen node, and enable the dsi0_out connect to hdmi bridge, build new device tree
 
-To have the **HDMI**, modify the device tree, to disable the DSI touch screen node, and enable the dsi0_out connect to hdmi bridge, build new device tree
+First to compile a device tree, (the easiest way I found) you need to build the kernel following instruction [here](https://github.com/gumstix/yocto-manifest) to set up the repo use **steps 1 to 4**, remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```
+
+To build the kernel source, run
+```
+$ bitbake virtual/kernel
+```
+
+After it is finished, in ```.../build/tmp/work-shared/dragonboard-410c/kernel-source/arch/arm64/boot/dts/qcom/``` [gumstix-dragonboard.dts], 
+``` 
+/dts-v1/;
+
+#include "apq8016-sbc.dtsi"
+#include "gumstix-ov5640.dtsi"
+//#include "gumstix-amoled.dtsi"
+
+```
+Simply, comment out the ```//#include "gumstix-amoled.dtsi"``` would disable the touchscreen and enable the HDMI
+
+After modify this file, save it, and compile/build it again
+```
+$ bitbake -fc compile virtual/kernel
+$ bitbake virtual/kernel
+```
+After it is finished, this file locate at```.../build/tmp/deploy/images/dragonboard-410c/boot-dragonboard-410c.img``` is the boot image that get to load into the boot partition of SD card, to load it
+
+Set the boot-dragonboard-410c.img to be SD card boot mode
+```
+$ sudo apt-get update
+$ sudo apt-get install abootimg
+$ abootimg -u boot-dragonboard-410c.img -c "cmdline=root=/dev/mmcblk1p9 rw rootwait console=ttyMSM0,115200n8"
+```
+put the new modified device tree into the flashed SD card,
+```
+$ sudo dd if=boot-dragonboard-410c.img of=/dev/sdX7 && sync
+```
+Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" according to the SD card address on your host machine
 
 ## Camera Test Script
 After boot up either with the console or desktop, login as "root"
@@ -100,6 +145,4 @@ Now, run the script as below and follow the instruction in console:
 $ ./cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 ```
 This script is an example gstreamer code that have options to use either one of the camera or both cameras with H264 encoding and UDP stream.
-
-
 

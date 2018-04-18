@@ -5,8 +5,15 @@
 [gumstix-dragonboard.dts]:https://drive.google.com/uc?export=download&id=1IRGN0gAe8RDCGcHbKh4gYdciXqLHcZ
 [touchscreenribbonconnection]:https://drive.google.com/uc?export=download&id=1MxzTuzKVY6Ow0QLZNe9Zwv8ggt1N5Oa8
 [DSIconnection]:https://drive.google.com/uc?export=download&id=1UqQDlGw09q8Ule2mU_YBv40ZpUbamQrk
-# Aerocore 2 for Dragonboard (Gumstix Geppetto PCB9*351 V2) + Dragonboard 410c
+[OSD 5.5" AMOLED DSI Touch Display]:https://store.gumstix.com/cameras-displays-gps/displays/osd-55-dsi-display.html
+[Aerocore 2CD for Dragonboard 410C]:https://store.gumstix.com/aerocore-2cd-for-dragonboard.html
+[KaiLapTech OV5640-V4320]:https://store.gumstix.com/cameras-displays-gps/cameras/klt-ov5640.html
+# OV5640 camera Instruction  on Aerocore 2CD for Dragonboard 410C (Gumstix Geppetto PCB9*351 V2)
 
+## Gumstix Hardware Involved
+#### [Aerocore 2CD for Dragonboard 410C]
+#### [OSD 5.5" AMOLED DSI Touch Display]
+#### [KaiLapTech OV5640-V4320]
 ## Get Software Ready - Prepare SD card
 To prepare a SD card for the dragonboard, at Gumstix, we offer a **ddable desktop image**:
 
@@ -130,6 +137,10 @@ put the new modified device tree into the flashed SD card,
 $ sudo dd if=boot-dragonboard-410c.img of=/dev/sdX7 && sync
 ```
 Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" according to the SD card address on your host machine
+### Connect to Internet
+#### Ethernet
+The easiest way to have Internet is through an USB to Gigabit Ethernet Adapter
+#### WIFI
 
 ## Camera Test Script
 After boot up either with the console or desktop, login as "root"
@@ -148,4 +159,6 @@ Now, run the script as below and follow the instruction in console:
 $ ./cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 ```
 This script is an example gstreamer code that have options to use either one of the camera or both cameras with H264 encoding and UDP stream.
+
+
 

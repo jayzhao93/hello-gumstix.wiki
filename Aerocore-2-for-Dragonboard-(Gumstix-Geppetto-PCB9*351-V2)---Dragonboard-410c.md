@@ -13,15 +13,17 @@ To prepare a SD card for the dragonboard, at Gumstix, we offer a **ddable deskto
 Download 
 [HERE][Desktopimage] (contact support@gumstix.com for more recent image)
 
-Extract the file and simply run when you have a SD card (minimum 2G) plugged in your host machine:
+Extract the file and simply run when you have a clean SD card (minimum 4G) plugged in your host machine:
 ```
-$ sudo dd if=<name of the image.rpi-sdimg> of=<location of the SD card> bs=4M && sync
+$ sudo dd if=<name of the image.sdcard> of=<location of the SD card> bs=4M && sync
 ```
-Note: change ```<name of the image.rpi-sdimg>``` accordingly, ex: gumstix-xfce-image-raspberrypi-cm3.rpi-sdimg
+Note: change ```<name of the image.sdcard>``` accordingly, ex: gumstix-xfce-image-dragonboard-410c.sdcard
 
 Note: change ```<location of the SD card>``` according to your machine, ex: /dev/sdX
 
-Note: To enable SD card boot, turn on the “SD BOOT” at S6 locate at the back of the dragonboard
+Note: To enable SD card boot, turn on the “SD BOOT” at S6 locate at the back of the dragonboard, and slide the SD card into the SD card slot on Dragonboard 410c
+
+This might take a while, start to connect the hardware together!
 ## How to connect?
 
 ### Connect Cameras
@@ -135,6 +137,7 @@ After boot up either with the console or desktop, login as "root"
 Download the script to test the cameras on your console:
 ```
 $ wget "https://drive.google.com/uc?export=download&id=1XQAiTF1gGlmjgFAIcayhgns2ZRnTGVLO" -O cam0_cam1_gstreamer_h264_stream_dragonboard.sh
+$ chmod 777 cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 ```
 #### Download Method 2:
 Download the script Download [HERE][DBcamerascript]

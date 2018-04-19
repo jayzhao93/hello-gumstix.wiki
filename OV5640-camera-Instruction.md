@@ -9,10 +9,13 @@
 [Aerocore 2CD for Dragonboard 410C]:https://store.gumstix.com/aerocore-2cd-for-dragonboard.html
 [KaiLapTech OV5640-V4320]:https://store.gumstix.com/cameras-displays-gps/cameras/klt-ov5640.html
 [connectwifidesktop]:https://drive.google.com/uc?export=download&id=1wQaEA5u9SfyQmCFenQMvm9WTe1Mk_LPE
-# OV5640 camera Instruction  on Aerocore 2CD for Dragonboard 410C (Gumstix Geppetto PCB9*351 V2)
+[Geppetto]:https://geppetto.gumstix.com
+
+# OV5640 Camera Instruction  on Aerocore 2CD for Dragonboard 410C (Gumstix Geppetto PCB9*351 V2)
 
 ## Gumstix Hardware Involved
-#### [Aerocore 2CD for Dragonboard 410C]
+#### [Aerocore 2CD for Dragonboard 410C] Created by [Geppetto]
+
 #### [OSD 5.5" AMOLED DSI Touch Display]
 #### [KaiLapTech OV5640-V4320]
 ## Get Software Ready - Prepare SD card
@@ -36,7 +39,7 @@ This might take a while, so let's start to connect the hardware together!
 
 ### Connect Cameras
 
-On this board, there are two CSI (camera) connectors shown with a red square in the picture below CSI0 and CSI1.
+On this board, there are two CSI (camera) connectors shown with a red square in the picture below are CSI0 and CSI1.
 
 ![][CSI0CSI1connection]
 
@@ -49,7 +52,7 @@ Since the kernel device tree is preset to probe both of the cameras, the camera 
 
 To make it work with one camera, modify the device tree. Basically, disable one of the nodes you are not using.
 
-First, to compile a device tree, (the easiest way I found) you need to build the kernel following the instructions [here](https://github.com/gumstix/yocto-manifest). To set up the repo use **steps 1 to 4** and remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```.
+First, to compile a device tree, the easiest way I found is build the kernel following the instructions [here](https://github.com/gumstix/yocto-manifest). Then set up the repo use **steps 1 to 4** and remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```.
 
 To build the kernel source, run
 ```
@@ -87,22 +90,21 @@ Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" accordi
 
 ### Connect COM (dragonboard-410c back connector)
 Snap a dragonboard-410c on the back of the board, connect and align both the high speed connector and low speed connector.
-### Connect Power
-There are two choices to power up the Aerocore, either connect the power connector on the Aerocore, or power up the dragonboard through the on-board power barrel.
+
 ### Connect Console/Touchscreen/HDMI
 ###### To have the **Console**
 Connect the USB-B connector located at the top-left corner of the board (orientation refers to the picture above), also labeled as “96 CONSOLE”.
 
 ###### To have the **Touchscreen**
-Connect the ribbon cable like the picture shown below 
+Connect the ribbon cable like the picture shown below.
 ![][touchscreenribbonconnection]
 ![][DSIconnection]
 ###### To have the **HDMI**
-Since Gumstix has a DSI touch screen available and the device tree is setup by default to connect the DSI port to the DSI connector instead of the HDMI. So, sadly, HDMI is not working with the Gumstix Yocto Image.
+Since Gumstix has a DSI touch screen available and the device tree is setup by default to connect the DSI port instead of the HDMI. So, sadly, HDMI is not working with the Gumstix Yocto Image.
 
-To disable the DSI touch screen node, modify the device tree and  enable the "dsi0_out" connect to "hdmi bridge", build new device tree
+To enable the HDMI, modify the device tree with the following instructions, then build the new device tree.
 
-First to compile a device tree, (the easiest way I found) you need to build the kernel following instruction [here](https://github.com/gumstix/yocto-manifest) to set up the repo use **steps 1 to 4**, remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```
+First, to compile a device tree, the easiest way I found is build the kernel following the instructions [here](https://github.com/gumstix/yocto-manifest). Then set up the repo use **steps 1 to 4** and remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```.
 
 To build the kernel source, run
 ```
@@ -118,7 +120,7 @@ After it is finished, in ```.../build/tmp/work-shared/dragonboard-410c/kernel-so
 //#include "gumstix-amoled.dtsi"
 
 ```
-Simply, comment out the ```//#include "gumstix-amoled.dtsi"``` would disable the touchscreen and enable the HDMI.
+Simply, comment out the ```//#include "gumstix-amoled.dtsi"```. This would disable the touchscreen and enable the HDMI.
 
 After, modify this file, save it, and compile/build it again.
 ```
@@ -138,9 +140,18 @@ Put the new modified device tree into the flashed SD card.
 $ sudo dd if=boot-dragonboard-410c.img of=/dev/sdX7 && sync
 ```
 Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" according to the SD card address on your host machine.
-### Connect to Internet
+
+### Connect Power
+There are two choices to power up the Aerocore, either connect the power connector on the Aerocore, or power up the dragonboard through the on-board power barrel.
+
+Let's power it up, with the SD card you prepared and have some fun!
+## Camera Test Script
+After boot up either with the "96 CONSOLE" or "HDMI/Touchscreen", login as "**root**".
+
+To use the testing script, first, you need to have Internet access.
+### Connect to the Internet
 #### Ethernet
-The easiest way to have Internet is through an USB to Gigabit Ethernet Adapter
+The easiest way to have Internet is through a USB to Gigabit Ethernet Adapter. 
 #### WIFI
 Simply, just run: 
 ```
@@ -148,35 +159,35 @@ nmcli device wifi connect <Your Network Name> password <Your Network Password>
 ```
 Note: Change ```<Your Network Name>``` and ```<Your Network Password>``` accordingly.
 
-You also can follow below gif to set up the WIFI:
+You also can follow the GIF below to set up the WIFI:
 
 ![][connectwifidesktop]
-## Camera Test Script
-After boot up either with the console or desktop, login as "root"
-#### Download Method 1: 
+
+### Download the Script
+#### Method 1: 
 Download the script to test the cameras on your console:
 ```
 $ wget "https://drive.google.com/uc?export=download&id=1XQAiTF1gGlmjgFAIcayhgns2ZRnTGVLO" -O cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 $ chmod 777 cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 ```
-#### Download Method 2:
-Download the script Download [HERE][DBcamerascript]
+#### Method 2:
+Download the script [HERE][DBcamerascript]
 
-#### Run the script
-Now, run the script as below and follow the instruction in console:
+### Run the script
+Now, run the script as below and follow the instructions in the console:
 ```
 $ ./cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 ```
-This script is an example gstreamer code that have options to use either one of the camera or both cameras with H264 encoding and UDP stream over Internet
+This script is an example of gstreamer code that has options to use either one of the cameras or both cameras with H264 encoding and UDP stream over Internet.
 
 
 ## Debug Instructions
-### Check if two or one camera get probe properly
-run below command to display the entities of the GPU source
+### Check if two or one cameras get probed properly
+Run command below to display the entities of the GPU source.
 ```
 $ media-ctl -p -d /dev/media1
 ```
-If you have two cameras connected properly, it should display something look like this:
+If you have two cameras connected properly, it should display something that looks like this:
 ```
 ...
 - entity 46: msm_vfe0_pix (2 pads, 3 links)
@@ -218,20 +229,21 @@ If you have two cameras connected properly, it should display something look lik
 
 
 ```
-Note: If you can see ```entity 87: ov5640 1-0074``` (CSI1 connector) and ```entity 89: ov5640 1-0076``` (CSI0 connector), it means corresponding cameras got probed properly
+Note: If you can see ```entity 87: ov5640 1-0074``` (CSI1 connector) and ```entity 89: ov5640 1-0076``` (CSI0 connector), it means the corresponding cameras got probed properly.
 ## Other Camera Test "gstreamer" Commands
 ### Capture one image
-Set up the pipeline
+Set up the pipeline:
 ```
 media-ctl -d /dev/media1 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_pix":0[1]'
 ```
-Note: in the below command, change ```"ov5640 1-0076"``` value according which camera you want to capture or you have connected. As mentioned in Debug Instruction,```entity 87: ov5640 1-0074``` (CSI1 connector) and ```entity 89: ov5640 1-0076``` (CSI0 connector)
+Note: in the command below, change ```"ov5640 1-0076"``` value according to which camera you want to capture or you have connected. As mentioned in the Debug Instruction,```entity 87: ov5640 1-0074``` (CSI1 connector) and ```entity 89: ov5640 1-0076``` (CSI0 connector)
 ```
 media-ctl -d /dev/media1 -V '"ov5640 1-0076":0[fmt:UYVY2X8/1920x1080 field:none],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_csid0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_ispif0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_vfe0_pix":0[fmt:UYVY2X8/1920x1080 field:none compose:(0,0)/640x480],"msm_vfe0_pix":1[fmt:UYVY1_5X8/640x480 field:none]'
 ```
 
 
-Then run following to capture a image
+Then run following to capture an image:
 ```
 gst-launch-1.0 -v v4l2src device=/dev/video3 num-buffers=1 ! 'video/x-raw,format=NV12,width=640,height=480,framerate=10/1' ! jpegenc ! filesink location=image01.jpeg
 ```
+

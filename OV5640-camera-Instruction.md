@@ -36,20 +36,20 @@ This might take a while, so let's start to connect the hardware together!
 
 ### Connect Cameras
 
-On this board, there are two CSI (camera) connectors shown with a red square in the below picture CSI0 and CSI1.
+On this board, there are two CSI (camera) connectors shown with a red square in the picture below CSI0 and CSI1.
 
 ![][CSI0CSI1connection]
 
-#### Option 1: Connect Two Camera (Default) (Recommended for new users) 
-Notice, make sure connect the **both** OV5640 camera with the correct orientation as shown above. There is also an arrow next to each of the connector indicate the direction of the camera module.
-#### Option 2: Connect One Cameras (for advance users)
+#### Option 1: Connect Two Cameras (Default) (Recommended for new users) 
+Notice, make sure connect the **both** OV5640 cameras with the correct orientation as shown above. There is also an arrow next to each of the connectors to indicate the direction of the camera module.
+#### Option 2: Connect One Camera (For advanced users)
 ******ignore Option 2 if you choose Option 1***
 
-Since the kernel device tree is preset to probe both of the cameras and the camera subsystem on dragonboard would fail if only detect one of the camera node. 
+Since the kernel device tree is preset to probe both of the cameras, the camera subsystem on dragonboard would fail if only one camera module is detected. 
 
-To make it work with one camera, modify the device tree, basically disable one of the node you are not using.
+To make it work with one camera, modify the device tree. Basically, disable one of the nodes you are not using.
 
-First to compile a device tree, (the easiest way I found) you need to build the kernel following instruction [here](https://github.com/gumstix/yocto-manifest) to set up the repo use **steps 1 to 4**, remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```
+First, to compile a device tree, (the easiest way I found) you need to build the kernel following the instructions [here](https://github.com/gumstix/yocto-manifest). To set up the repo use **steps 1 to 4** and remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```.
 
 To build the kernel source, run
 ```
@@ -66,41 +66,41 @@ Disable the corresponding connector node (either the camera_J19 or camera_J20) b
 		camera_JXX@XX {
 			status = "disable";
 ```
-after modify this file, save it, and compile/build it again
+After, modify this file, save it, and compile/build it again.
 ```
 $ bitbake -fc compile virtual/kernel
 $ bitbake virtual/kernel
 ```
-After it is finished, this file locate at```.../build/tmp/deploy/images/dragonboard-410c/boot-dragonboard-410c.img``` is the boot image that get to load into the boot partition of SD card, to load it
+After it is finished, this file is located at```.../build/tmp/deploy/images/dragonboard-410c/boot-dragonboard-410c.img``` which is the boot image that you get to load into the boot partition of SD card.
 
-Set the boot-dragonboard-410c.img to be SD card boot mode
+To load it, set the boot-dragonboard-410c.img to SD card boot mode.
 ```
 $ sudo apt-get update
 $ sudo apt-get install abootimg
 $ abootimg -u boot-dragonboard-410c.img -c "cmdline=root=/dev/mmcblk1p9 rw rootwait console=ttyMSM0,115200n8"
 ```
-put the new modified device tree into the flashed SD card,
+Put the new modified device tree into the flashed SD card.
 ```
 $ sudo dd if=boot-dragonboard-410c.img of=/dev/sdX7 && sync
 ```
-Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" according to the SD card address on your host machine
+Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" according to the SD card address on your host machine.
 
 ### Connect COM (dragonboard-410c back connector)
-Snap a dragonboard-410c on the back of the board, connect and align both the high speed connector and low speed connector
+Snap a dragonboard-410c on the back of the board, connect and align both the high speed connector and low speed connector.
 ### Connect Power
-There are two choice to power up the Aerocore, either connect the power connector on the aerocore, or power up the dragonboard through the on board power barrel.
+There are two choices to power up the Aerocore, either connect the power connector on the Aerocore, or power up the dragonboard through the on-board power barrel.
 ### Connect Console/Touchscreen/HDMI
 ###### To have the **Console**
-Connect the USB-B connector locate at the top-left corner of the board (orientation refers to the picture above), also labeled as “96 CONSOLE”.
+Connect the USB-B connector located at the top-left corner of the board (orientation refers to the picture above), also labeled as “96 CONSOLE”.
 
 ###### To have the **Touchscreen**
 Connect the ribbon cable like the picture shown below 
 ![][touchscreenribbonconnection]
 ![][DSIconnection]
 ###### To have the **HDMI**
-Since Gumstix have a DSI touch screen available and the device tree is defaultly setup to connect the DSI port to the DSI connector instead of the HDMI. So, sadly, HDMI is not working with the Gumstix Yocto Image
+Since Gumstix has a DSI touch screen available and the device tree is setup by default to connect the DSI port to the DSI connector instead of the HDMI. So, sadly, HDMI is not working with the Gumstix Yocto Image.
 
-Modify the device tree, to disable the DSI touch screen node, and enable the dsi0_out connect to hdmi bridge, build new device tree
+To disable the DSI touch screen node, modify the device tree and  enable the "dsi0_out" connect to "hdmi bridge", build new device tree
 
 First to compile a device tree, (the easiest way I found) you need to build the kernel following instruction [here](https://github.com/gumstix/yocto-manifest) to set up the repo use **steps 1 to 4**, remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```
 
@@ -118,26 +118,26 @@ After it is finished, in ```.../build/tmp/work-shared/dragonboard-410c/kernel-so
 //#include "gumstix-amoled.dtsi"
 
 ```
-Simply, comment out the ```//#include "gumstix-amoled.dtsi"``` would disable the touchscreen and enable the HDMI
+Simply, comment out the ```//#include "gumstix-amoled.dtsi"``` would disable the touchscreen and enable the HDMI.
 
-After modify this file, save it, and compile/build it again
+After, modify this file, save it, and compile/build it again.
 ```
 $ bitbake -fc compile virtual/kernel
 $ bitbake virtual/kernel
 ```
-After it is finished, this file locate at```.../build/tmp/deploy/images/dragonboard-410c/boot-dragonboard-410c.img``` is the boot image that get to load into the boot partition of SD card, to load it
+After it is finished, this file is located at```.../build/tmp/deploy/images/dragonboard-410c/boot-dragonboard-410c.img``` which is the boot image that you get to load into the boot partition of SD card.
 
-Set the boot-dragonboard-410c.img to be SD card boot mode
+To load it, set the boot-dragonboard-410c.img to SD card boot mode.
 ```
 $ sudo apt-get update
 $ sudo apt-get install abootimg
 $ abootimg -u boot-dragonboard-410c.img -c "cmdline=root=/dev/mmcblk1p9 rw rootwait console=ttyMSM0,115200n8"
 ```
-put the new modified device tree into the flashed SD card,
+Put the new modified device tree into the flashed SD card.
 ```
 $ sudo dd if=boot-dragonboard-410c.img of=/dev/sdX7 && sync
 ```
-Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" according to the SD card address on your host machine
+Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" according to the SD card address on your host machine.
 ### Connect to Internet
 #### Ethernet
 The easiest way to have Internet is through an USB to Gigabit Ethernet Adapter

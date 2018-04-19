@@ -42,7 +42,7 @@ On this board, there are two CSI (camera) connectors shown with a red square in 
 
 #### Option 1: Connect Two Camera (Default) (Recommended for new users) 
 Notice, make sure connect the **both** OV5640 camera with the correct orientation as shown above. There is also an arrow next to each of the connector indicate the direction of the camera module.
-#### Option 2: Connect One Camera (for advance users)
+#### Option 2: Connect One Cameras (for advance users)
 ******ignore Option 2 if you choose Option 1***
 
 Since the kernel device tree is preset to probe both of the cameras and the camera subsystem on dragonboard would fail if only detect one of the camera node. 

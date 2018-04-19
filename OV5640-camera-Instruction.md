@@ -31,7 +31,7 @@ Note: change ```<location of the SD card>``` according to your machine, ex: /dev
 
 Note: To enable SD card boot, turn on the “SD BOOT” at S6 locate at the back of the dragonboard, and slide the SD card into the SD card slot on Dragonboard 410c
 
-This might take a while, start to connect the hardware together!
+This might take a while, so let's start to connect the hardware together!
 ## How to connect?
 
 ### Connect Cameras

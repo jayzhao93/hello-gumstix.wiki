@@ -36,7 +36,7 @@ This might take a while, so let's start to connect the hardware together!
 
 ### Connect Cameras
 
-On this board, there are two CSI (camera) connectors shown with a red square on the below picture CSI0 and CSI1.
+On this board, there are two CSI (camera) connectors shown with a red square in the below picture CSI0 and CSI1.
 
 ![][CSI0CSI1connection]
 

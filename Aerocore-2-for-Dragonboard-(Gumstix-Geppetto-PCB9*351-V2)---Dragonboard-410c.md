@@ -168,6 +168,8 @@ Now, run the script as below and follow the instruction in console:
 $ ./cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 ```
 This script is an example gstreamer code that have options to use either one of the camera or both cameras with H264 encoding and UDP stream over Internet
+
+
 ## Debug Instructions
 ### Check if two or one camera get probe properly
 run below command to display the entities of the GPU source
@@ -222,7 +224,14 @@ Note: If you can see ```entity 87: ov5640 1-0074``` (CSI1 connector) and ```enti
 Set up the pipeline
 ```
 media-ctl -d /dev/media1 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_pix":0[1]'
-
+```
+Note: in the below command, change ```"ov5640 1-0076"``` value according which camera you want to capture or you have connected. As mentioned in Debug Instruction,```entity 87: ov5640 1-0074``` (CSI1 connector) and ```entity 89: ov5640 1-0076``` (CSI0 connector)
+```
 media-ctl -d /dev/media1 -V '"ov5640 1-0076":0[fmt:UYVY2X8/1920x1080 field:none],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_csid0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_ispif0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_vfe0_pix":0[fmt:UYVY2X8/1920x1080 field:none compose:(0,0)/640x480],"msm_vfe0_pix":1[fmt:UYVY1_5X8/640x480 field:none]'
 ```
-Note: change ```"ov5640 1-0076"``` value according which camera you want to capture or you have connected. As mentioned in Debug Instruction,```entity 87: ov5640 1-0074``` (CSI1 connector) and ```entity 89: ov5640 1-0076``` (CSI0 connector)
+
+
+Then run following to capture a image
+```
+gst-launch-1.0 -v v4l2src device=/dev/video3 num-buffers=1 ! 'video/x-raw,format=NV12,width=640,height=480,framerate=10/1' ! jpegenc ! filesink location=image01.jpeg
+```

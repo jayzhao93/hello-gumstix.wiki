@@ -8,6 +8,7 @@
 [OSD 5.5" AMOLED DSI Touch Display]:https://store.gumstix.com/cameras-displays-gps/displays/osd-55-dsi-display.html
 [Aerocore 2CD for Dragonboard 410C]:https://store.gumstix.com/aerocore-2cd-for-dragonboard.html
 [KaiLapTech OV5640-V4320]:https://store.gumstix.com/cameras-displays-gps/cameras/klt-ov5640.html
+[connectwifidesktop]:https://drive.google.com/uc?export=download&id=1wQaEA5u9SfyQmCFenQMvm9WTe1Mk_LPE
 # OV5640 camera Instruction  on Aerocore 2CD for Dragonboard 410C (Gumstix Geppetto PCB9*351 V2)
 
 ## Gumstix Hardware Involved
@@ -37,7 +38,7 @@ This might take a while, start to connect the hardware together!
 
 On this board, there are two CSI (camera) connectors shown with a red square on the above picture CSI0 and CSI1.
 
-![alt text][CSI0CSI1connection]
+![][CSI0CSI1connection]
 
 #### Option 1: Connect Two Camera (Default) (Recommended for new users) 
 Notice, make sure connect the **both** OV5640 camera with the correct orientation as shown above. There is also an arrow next to each of the connector indicate the direction of the camera module.
@@ -94,8 +95,8 @@ Connect the USB-B connector locate at the top-left corner of the board (orientat
 
 ###### To have the **Touchscreen**
 Connect the ribbon cable like the picture shown below 
-![alt text][touchscreenribbonconnection]
-![alt text][DSIconnection]
+![][touchscreenribbonconnection]
+![][DSIconnection]
 ###### To have the **HDMI**
 Since Gumstix have a DSI touch screen available and the device tree is defaultly setup to connect the DSI port to the DSI connector instead of the HDMI. So, sadly, HDMI is not working with the Gumstix Yocto Image
 
@@ -141,7 +142,15 @@ Note: /dev/sdX7 is the boot partition of the SD card, notice, change "X" accordi
 #### Ethernet
 The easiest way to have Internet is through an USB to Gigabit Ethernet Adapter
 #### WIFI
+Simply, just run: 
+```
+nmcli device wifi connect <Your Network Name> password <Your Network Password>
+```
+Note: Change ```<Your Network Name>``` and ```<Your Network Password>``` accordingly.
 
+You also can follow below gif to set up the WIFI:
+
+![][connectwifidesktop]
 ## Camera Test Script
 After boot up either with the console or desktop, login as "root"
 #### Download Method 1: 
@@ -158,7 +167,62 @@ Now, run the script as below and follow the instruction in console:
 ```
 $ ./cam0_cam1_gstreamer_h264_stream_dragonboard.sh
 ```
-This script is an example gstreamer code that have options to use either one of the camera or both cameras with H264 encoding and UDP stream.
+This script is an example gstreamer code that have options to use either one of the camera or both cameras with H264 encoding and UDP stream over Internet
+## Debug Instructions
+### Check if two or one camera get probe properly
+run below command to display the entities of the GPU source
+```
+$ media-ctl -p -d /dev/media1
+```
+If you have two cameras connected properly, it should display something look like this:
+```
+...
+- entity 46: msm_vfe0_pix (2 pads, 3 links)
+             type V4L2 subdev subtype Unknown flags 0
+             device node name /dev/v4l-subdev9
+	pad0: Sink
+		[fmt:UYVY2X8/1920x1080 field:none
+		 compose.bounds:(0,0)/1920x1080
+		 compose:(0,0)/1920x1080]
+		<- "msm_ispif0":1 []
+		<- "msm_ispif1":1 []
+	pad1: Source
+		[fmt:UYVY2X8/1920x1080 field:none
+		 crop.bounds:(0,0)/1920x1080
+		 crop:(0,0)/1920x1080]
+		-> "msm_vfe0_video3":0 [ENABLED,IMMUTABLE]
+
+- entity 49: msm_vfe0_video3 (1 pad, 1 link)
+             type Node subtype V4L flags 0
+             device node name /dev/video3
+	pad0: Sink
+		<- "msm_vfe0_pix":1 [ENABLED,IMMUTABLE]
+
+- entity 87: ov5640 1-0074 (1 pad, 1 link)
+             type V4L2 subdev subtype Sensor flags 0
+             device node name /dev/v4l-subdev10
+	pad0: Source
+		[fmt:UYVY2X8/1920x1080 field:none
+		 crop:(0,0)/1920x1080]
+		-> "msm_csiphy1":0 [ENABLED,IMMUTABLE]
+
+- entity 89: ov5640 1-0076 (1 pad, 1 link)
+             type V4L2 subdev subtype Sensor flags 0
+             device node name /dev/v4l-subdev11
+	pad0: Source
+		[fmt:UYVY2X8/1920x1080 field:none
+		 crop:(0,0)/1920x1080]
+		-> "msm_csiphy0":0 [ENABLED,IMMUTABLE]
 
 
+```
+Note: If you can see ```entity 87: ov5640 1-0074``` (CSI1 connector) and ```entity 89: ov5640 1-0076``` (CSI0 connector), it means corresponding cameras got probed properly
+## Other Camera Test "gstreamer" Commands
+### Capture one image
+Set up the pipeline
+```
+media-ctl -d /dev/media1 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_pix":0[1]'
 
+media-ctl -d /dev/media1 -V '"ov5640 1-0076":0[fmt:UYVY2X8/1920x1080 field:none],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_csid0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_ispif0":0[fmt:UYVY2X8/1920x1080 field:none],"msm_vfe0_pix":0[fmt:UYVY2X8/1920x1080 field:none compose:(0,0)/640x480],"msm_vfe0_pix":1[fmt:UYVY1_5X8/640x480 field:none]'
+```
+Note: change ```"ov5640 1-0076"``` value according which camera you want to capture or you have connected. As mentioned in Debug Instruction,```entity 87: ov5640 1-0074``` (CSI1 connector) and ```entity 89: ov5640 1-0076``` (CSI0 connector)

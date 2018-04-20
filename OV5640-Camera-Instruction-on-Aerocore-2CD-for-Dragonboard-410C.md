@@ -11,7 +11,7 @@
 [connectwifidesktop]:https://drive.google.com/uc?export=download&id=1wQaEA5u9SfyQmCFenQMvm9WTe1Mk_LPE
 [Geppetto]:https://geppetto.gumstix.com
 
-# OV5640 Camera Instruction  on Aerocore 2CD for Dragonboard 410C (Gumstix Geppetto PCB9*351 V2)
+# OV5640 Camera Instruction on Aerocore 2CD for Dragonboard 410C (Gumstix Geppetto PCB9*351 V2)
 
 ## Gumstix Hardware Involved
 #### [Aerocore 2CD for Dragonboard 410C] Created by [Geppetto]

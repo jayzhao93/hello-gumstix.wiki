@@ -1,18 +1,11 @@
-[CSIconnection]:https://drive.google.com/uc?export=download&id=1vyKPFu8BgeGpqH6Xhzu3Ekiuhyc4vJnT
 [Desktopimage]:https://gumstix-yocto.s3.amazonaws.com/2018-04-21/raspberrypi-cm3/rocko/gumstix-xfce-image-raspberrypi-cm3.rpi-sdimg.xz
 [rpicamerascript]:https://drive.google.com/uc?export=download&id=1THBzrG_2duMrMpdZIczZ9IC3HFMqaDwh
-[gumstix-ov5640.dtsi]:https://drive.google.com/uc?export=download&id=1OST-i7YEL2dFJI9XOi923g5PxTiydT_X
-[gumstix-dragonboard.dts]:https://drive.google.com/uc?export=download&id=1IRGN0gAe8RDCGcHbKh4gYdciXqLHcZ
-[touchscreenribbonconnection]:https://drive.google.com/uc?export=download&id=1MxzTuzKVY6Ow0QLZNe9Zwv8ggt1N5Oa8
-[DSIconnection]:https://drive.google.com/uc?export=download&id=1UqQDlGw09q8Ule2mU_YBv40ZpUbamQrk
-[OSD 5.5" AMOLED DSI Touch Display]:https://store.gumstix.com/cameras-displays-gps/displays/osd-55-dsi-display.html
-[Aerocore 2CD for Dragonboard 410C]:https://store.gumstix.com/aerocore-2cd-for-dragonboard.html
 [KaiLapTech OV5640-V4320]:https://store.gumstix.com/cameras-displays-gps/cameras/klt-ov5640.html
-[connectwifidesktop]:https://drive.google.com/uc?export=download&id=1wQaEA5u9SfyQmCFenQMvm9WTe1Mk_LPE
 [Geppetto]:https://geppetto.gumstix.com
 [OV5640 CSI-2 Test Board]:https://geppetto.gumstix.com/#!/design/2077
 [5V/3.5A US Power Adapter]:https://store.gumstix.com/accessories/wall-adapters/5v35a-us-power-adapter.html
 [Gumstix Pi Compute FastFlash]:https://store.gumstix.com/raspberry-pi-cm-fast-flash.html
+[Instructions]:https://www.raspberrypi.org/documentation/hardware/computemodule/cm-emmc-flashing.md
 
 # OV5640 Camera Instruction on Raspberry Pi Compute Module 3
 
@@ -21,7 +14,9 @@
 #### [KaiLapTech OV5640-V4320]
 #### [Gumstix Pi Compute FastFlash]
 ## Get Software Ready - Prepare a SD card
-To prepare a SD card for the Raspberry Pi Compute Module 3, follow Instructions from raspberrypi.org to get ready to flash the EMMC on CM3.
+To prepare a SD card for the Raspberry Pi Compute Module 3:
+
+Follow Instructions from raspberrypi.org [HERE][Instructions] to get ready to flash the EMMC on CM3.
 
 At Gusmtix, we have a [Gumstix Pi Compute FastFlash] designed for you to flash the EMMC.
 
@@ -30,7 +25,7 @@ Also, we offer a **ddable desktop image**:
 Download 
 [HERE][Desktopimage] (contact support@gumstix.com for more recent image)
 
-Extract the file and simply run when you have a clean SD card (minimum 4G) plugged in your host machine:
+Extract the file and simply run when you have the CM3 EMMC attach to your host machine:
 ```
 $ sudo dd if=<name of the image.rpi-sdimg> of=<location of the SD card> bs=4M && sync
 ```
@@ -86,5 +81,6 @@ gst-launch-1.0 -v v4l2src num-buffers=1 ! 'video/x-raw,width=640,height=480,form
 
 gst-launch-1.0 -v v4l2src num-buffers=1 ! 'video/x-raw,width=1920,height=1080,format=UYVY,framerate=10/1' ! jpegenc ! filesink location=image01.jpeg
 ```
+
 
 

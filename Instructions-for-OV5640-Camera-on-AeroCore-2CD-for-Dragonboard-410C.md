@@ -1,11 +1,11 @@
 # Instructions for OV5640 Camera on AeroCore 2CD for Dragonboard 410C
 
 ## Hardware
-- [AeroCore 2CD for Dragonboard 410C] Created by [Geppetto]
+- Expansion Board: [AeroCore 2CD for Dragonboard 410C] Created by [Geppetto]
 
-- [OSD 5.5" AMOLED DSI Touch Display]
+- Touchscreen: [OSD 5.5" AMOLED DSI Touch Display]
 
-- [KaiLapTech OV5640-V4320]
+- Camera: [KaiLapTech OV5640-V4320]
 
 - SD Card (minimum 4GB)
 

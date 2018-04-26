@@ -1,11 +1,9 @@
 # Instructions for OV5640 Camera on Zircon
 
 ## Hardware
-### Boards
-- [Zircon] - Intel Joule Replacement
-- [Expansion Board Selection at Gumstix] built by [Geppetto]
-### Camera
-- [KaiLapTech OV5640-V4320]
+- COM: [Zircon] - Intel Joule Replacement
+- Expansion Board: [Expansion Board Selection at Gumstix] built by [Geppetto]
+- Camera: [KaiLapTech OV5640-V4320]
 
 
 ## Software

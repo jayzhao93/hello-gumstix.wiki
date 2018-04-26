@@ -30,9 +30,9 @@ To prepare an SD card for the Zircon, please follow the steps below:
 
 6. Once your SD card is ready, slide the it into the SD card slot.
 
-7. To boot up with SD card, connect USB into both "**CONSOLE**".
+7. To boot up with SD card, connect USB into "**CONSOLE**".
 
-8. Open a new terminal, connect to "CONSOLE" by running:
+8. Open a new terminal on host machine, run:
     ```
     $ sudo screen /dev/ttyUSB0 115200
     ```
@@ -49,7 +49,7 @@ To boot with the on-board eMMC:
 
 1. Connect USB into both "**CONSOLE**" and "**Type-C port**"
 
-2. Open a new terminal, connect to "CONSOLE"
+2. Open a new terminal on host machine, run:
     ```
     $ sudo screen /dev/ttyUSB0 115200
     ```
@@ -59,17 +59,17 @@ To boot with the on-board eMMC:
     ```
     $ ums 0 mmc 2
     ```
-5. You should see a spinning line like this "|" "\\" "/", and now have a `/dev/sdX` drive on your computer.
+5. You should see a spinning line like this "|" "\\" "/", and now you should have a `/dev/sdX` drive on your computer.
 
 6. Extract the image file you [downloaded](Desktopimage) from the previous step and run:
     ```
     $ sudo dd if=<name of the image.sdcard> of=<location of the SD card> bs=4M && sync
     ```
-7. Change ```<name of the image.sdcard>``` accordingly, ex: gumstix-xfce-image-imx6dqscm-1gb-zircon.sdcard
+7. Change `<name of the image.sdcard>` accordingly, ex: gumstix-xfce-image-imx6dqscm-1gb-zircon.sdcard
 
-8. Change ```<location of the SD card>``` according to your machine. It looks something like this `/dev/sdX`.
+8. Change `<location of the SD card>` according to your machine. It looks something like this `/dev/sdX`.
 
-9. This will take a while but it'll finish.  When the dd command is done, press "CTRL-C".
+9. This will take a while but it'll finish. When the dd command is done, press "Ctrl+C".
 
 10. Finally, boot up the board with EMMC, run in u-boot:
    
@@ -81,8 +81,8 @@ To boot with the on-board eMMC:
 
 ### Connect Camera
 
-On this board, there is only one CSI (camera) connector as shown below. 
-Connect it to the [OV5640](KaiLapTech OV5640-V4320) camera module available at Gumstix.
+On this board, there is one CSI (camera) connector as shown below. 
+Connect it to the [OV5640][KaiLapTech OV5640-V4320] camera module available at Gumstix.
 
 ![][CSIconnection]
 
@@ -93,7 +93,7 @@ After connecting the camera and a successful boot up, login as `root`.
 To proceed, you need to have internet access.
 
 #### Ethernet
-The one way to have Internet is through a USB to Gigabit Ethernet Adapter. Insert an Ethernet cable on the adapter.
+The one way to have Internet is through a USB to Gigabit Ethernet Adapter.
 
 #### WiFi
 To use WiFi, run: 
@@ -108,18 +108,14 @@ You also can follow the GIF below to set up the WIFI:
 ![][connectwifidesktop]
 
 ### Download the Script
-#### Method 1: 
-Download the script to test the cameras on your console:
 ```
-$ wget "https://drive.google.com/uc?export=download&id=1ndR7syhLr5EsLt6IX10xOBQZJYg8criG" -O cam_gstreamer_h264_stream_imx6scm.sh
-$ chmod 777 cam_gstreamer_h264_stream_imx6scm.sh
+$ git clone TODO
 ```
-#### Method 2:
-Download the script [HERE][imx6camerascript].
 
 ### Run the script
 Now, run the script:
 ```
+$ chmod 777 cam_gstreamer_h264_stream_imx6scm.sh
 $ ./cam_gstreamer_h264_stream_imx6scm.sh
 ```
 Follow the instructions in the console.

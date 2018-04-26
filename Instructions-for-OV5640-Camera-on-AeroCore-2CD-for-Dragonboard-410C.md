@@ -64,7 +64,11 @@ Note: `/dev/sdX7` is the boot partition of the SD card. Change "X" according to 
 Snap a dragonboard-410c on the back of the board, connect and align both the high speed connector and low speed connector.
 
 ### Connect Console, Touchscreen, or HDMI
-For display, you have to decide which you want to use - console, touchscreen, or HDMI.
+For display, you have 2 options
+
+1. Console with Touchscreen
+
+2. Console with HDMI
 
 #### To use the console
 Connect the USB-B connector located at the top-left corner of the board 
@@ -78,8 +82,7 @@ Connect the ribbon cable like the picture shown below.
 ![][DSIconnection]
 
 #### To use the HDMI
-To enable the HDMI, requires a modified device tree. Below is pre-compiled boot-dragonboard.img for each camera connect 
-options with HDMI:
+To enable the HDMI, requires a modified device tree. Below is pre-compiled boot-dragonboard.img for each camera connector options with HDMI enabled:
 
 [boot-dragonboard-410c-CSI0CSI1-HDMI.img]
 
@@ -94,9 +97,9 @@ $ sudo dd if=boot-dragonboard-410c-CSI#-HDMI.img of=/dev/sdX7 && sync
 Note: `/dev/sdX7` is the boot partition of the SD card. Change "X" according to the SD card address on your host machine.
 
 ### Connect Power
-You have two option to power up the AeroCore:
+You have two options to power up the AeroCore:
 
-**Option 1** Connect the power connector on the AeroCore.
+**Option 1** Connect the power connector on the AeroCore expansion board.
 
 **Option 2** Power up the DragonBoard through the on-board power barrel.
 
@@ -142,7 +145,7 @@ This script is an example of gstreamer code that has options to use either one o
 with H264 encoding and UDP stream over Internet.
 
 ## Debug Instructions
-### Check if one or two cameras get probed properly
+### Check if one or both cameras get probed properly
 Run the command below to display the entities of the GPU source.
 ```
 $ media-ctl -p -d /dev/media1

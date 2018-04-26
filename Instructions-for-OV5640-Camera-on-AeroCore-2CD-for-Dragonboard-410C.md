@@ -1,4 +1,4 @@
-# Instruction for OV5640 Camera on AeroCore 2CD for Dragonboard 410C
+# Instructions for OV5640 Camera on AeroCore 2CD for Dragonboard 410C
 
 ## Hardware
 - [AeroCore 2CD for Dragonboard 410C] Created by [Geppetto]

@@ -1,4 +1,4 @@
-# Instructions for Caspa and Tiny Caspa Cameras Instructions on Overo COMs and Poblano
+# Instructions for Caspa Camera and Tiny Caspa Camera on Overo COMs and Poblano
 
 ## Hardware
 #### [Overo COMs]

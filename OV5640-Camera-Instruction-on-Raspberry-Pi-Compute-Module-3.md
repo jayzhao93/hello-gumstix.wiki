@@ -10,7 +10,7 @@
 # OV5640 Camera Instruction on Raspberry Pi Compute Module 3
 
 ## Gumstix Hardware Involved
-#### [OV5640 CSI-2 Test Board] Created by [Geppetto]
+#### 
 #### [KaiLapTech OV5640-V4320]
 #### [Gumstix Pi Compute FastFlash]
 ## Get Software Ready - Prepare a SD card
@@ -18,9 +18,9 @@ To prepare a SD card for the Raspberry Pi Compute Module 3:
 
 Follow Instructions from raspberrypi.org [HERE][Instructions] to get ready to flash the EMMC on CM3.
 
-At Gusmtix, we have a [Gumstix Pi Compute FastFlash] designed for you to flash the EMMC.
+At Gumstix, we have a [Gumstix Pi Compute FastFlash] designed for you to flash the EMMC.
 
-Also, we offer a **ddable desktop image**:
+Also, we offer both Yocto and Raspbian **ddable desktop image**:
 
 Download 
 [HERE][Desktopimage] (contact support@gumstix.com for more recent image)
@@ -36,13 +36,13 @@ Note: change ```<location of the SD card>``` according to your machine, ex: /dev
 This might take a while, so let's start to connect the hardware together!
 ## How to connect?
 
-### Connect Cameras
+### Connect Camera
 
-On this board, there are one CSI (camera) connector labeled as "RPI CM CAMERA", connect it with one of our [KaiLapTech OV5640-V4320] sale at Gumstix.
+On this board, there are one CSI (camera) connector, connect it with one of our [KaiLapTech OV5640-V4320] sale at Gumstix.
 
 ### Connect HDMI
 
-Connect a HDMI monitor with the HDMI port on the board labeled as "RPI CM HDMI" (refer to above image)
+Connect a HDMI monitor with the HDMI port on the board.
 
 ### Connect Power
 Power up the board with our [5V/3.5A US Power Adapter]
@@ -53,13 +53,13 @@ After a successful boot up, login as "**root**".
 To use the testing script, first, you need to have Internet access.
 ### Connect to the Internet
 #### Ethernet
-The only way to have Internet is through a USB to Gigabit Ethernet Adapter. 
+The  is through a USB to Gigabit Ethernet Adapter. 
 
 ### Download the Script
 #### Method 1: 
 Download the script to test the cameras on your console:
 ```
-$ wget "https://drive.google.com/uc?export=download&id=1THBzrG_2duMrMpdZIczZ9IC3HFMqaDwh" -O cam_gstreamer_h264_stream_rpicm3.sh
+$ git clone "TODO: this repo"
 $ chmod 777 cam_gstreamer_h264_stream_rpicm3.sh
 ```
 #### Method 2:

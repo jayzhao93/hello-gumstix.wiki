@@ -54,11 +54,11 @@ not, setup the pipelines and ask what IP address you want to stream to.
 ```
 $ git clone TODO
 
-# Run the following if you have a caspa camera connected
+# Run the following if you have a Caspa camera connected
 $ chmod 777 mt9v032_stream.sh
 $ ./mt9v032_stream.sh
 
-# Run the following if you have a caspa camera connected
+# Run the following if you have a Tiny Caspa camera connected
 $ chmod 777 ov7692_stream.sh
 $ ./ov7692_stream.sh
 ```

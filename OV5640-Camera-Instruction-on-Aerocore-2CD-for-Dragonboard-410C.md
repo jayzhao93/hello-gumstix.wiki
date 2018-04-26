@@ -6,15 +6,15 @@
 [touchscreenribbonconnection]:https://drive.google.com/uc?export=download&id=1MxzTuzKVY6Ow0QLZNe9Zwv8ggt1N5Oa8
 [DSIconnection]:https://drive.google.com/uc?export=download&id=1UqQDlGw09q8Ule2mU_YBv40ZpUbamQrk
 [OSD 5.5" AMOLED DSI Touch Display]:https://store.gumstix.com/cameras-displays-gps/displays/osd-55-dsi-display.html
-[Aerocore 2CD for Dragonboard 410C]:https://store.gumstix.com/aerocore-2cd-for-dragonboard.html
+[AeroCore 2CD for Dragonboard 410C]:https://store.gumstix.com/aerocore-2cd-for-dragonboard.html
 [KaiLapTech OV5640-V4320]:https://store.gumstix.com/cameras-displays-gps/cameras/klt-ov5640.html
 [connectwifidesktop]:https://drive.google.com/uc?export=download&id=1wQaEA5u9SfyQmCFenQMvm9WTe1Mk_LPE
 [Geppetto]:https://geppetto.gumstix.com
 
-# OV5640 Camera Instruction on Aerocore 2CD for Dragonboard 410C
+# OV5640 Camera Instruction on AeroCore 2CD for Dragonboard 410C
 
 ## Gumstix Hardware Involved
-#### [Aerocore 2CD for Dragonboard 410C] Created by [Geppetto]
+#### [AeroCore 2CD for Dragonboard 410C] Created by [Geppetto]
 
 #### [OSD 5.5" AMOLED DSI Touch Display]
 #### [KaiLapTech OV5640-V4320]
@@ -24,7 +24,7 @@ To prepare a SD card for the dragonboard, at Gumstix, we offer a **ddable deskto
 Download 
 [HERE][Desktopimage] (contact support@gumstix.com for more recent image)
 
-Extract the file and simply run when you have a clean SD card (minimum 4G) plugged in your host machine:
+Extract the file and run when you have a clean SD card (minimum 4G) plugged in your host machine:
 ```
 $ sudo dd if=<name of the image.sdcard> of=<location of the SD card> bs=4M && sync
 ```
@@ -100,11 +100,11 @@ Connect the ribbon cable like the picture shown below.
 ![][touchscreenribbonconnection]
 ![][DSIconnection]
 ###### To have the **HDMI**
-Since Gumstix has a DSI touch screen available and the device tree is setup by default to connect the DSI port instead of the HDMI. So, sadly, HDMI is not working with the Gumstix Yocto Image.
+Since Gumstix has a DSI touch screen available and the device tree is setup by default to connect the DSI port instead of the HDMI.
 
 To enable the HDMI, modify the device tree with the following instructions, then build the new device tree.
 
-First, to compile a device tree, the easiest way I found is build the kernel following the instructions [here](https://github.com/gumstix/yocto-manifest). Then set up the repo use **steps 1 to 4** and remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```.
+First, to compile a device tree, the easiest way I found is build the kernel following the instructions [HERE](https://github.com/gumstix/yocto-manifest). Then set up the repo use **steps 1 to 4** and remember to change the ```MACHINE``` name to "```dragonboard-410c```" in ```.../build/conf/local.conf```.
 
 To build the kernel source, run
 ```
@@ -120,7 +120,7 @@ After it is finished, in ```.../build/tmp/work-shared/dragonboard-410c/kernel-so
 //#include "gumstix-amoled.dtsi"
 
 ```
-Simply, comment out the ```//#include "gumstix-amoled.dtsi"```. This would disable the touchscreen and enable the HDMI.
+Comment out the ```//#include "gumstix-amoled.dtsi"```. This would disable the touchscreen and enable the HDMI.
 
 After, modify this file, save it, and compile/build it again.
 ```

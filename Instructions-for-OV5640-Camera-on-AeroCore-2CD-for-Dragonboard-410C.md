@@ -1,6 +1,8 @@
 # Instructions for OV5640 Camera on AeroCore 2CD for Dragonboard 410C
 
 ## Hardware
+- COM: [Dragonboard 410C]
+
 - Expansion Board: [AeroCore 2CD for Dragonboard 410C] Created by [Geppetto]
 
 - Touchscreen: [OSD 5.5" AMOLED DSI Touch Display]
@@ -215,12 +217,10 @@ gst-launch-1.0 -v v4l2src device=/dev/video3 num-buffers=1 ! 'video/x-raw,format
 
 [CSI0CSI1connection]:https://drive.google.com/uc?export=download&id=1mBTSX3BOvVuXx213ZbPycV1IvrNaF0P4
 [Desktopimage]:https://gumstix-yocto.s3.amazonaws.com/2018-04-09/dragonboard-410c/morty/gumstix-xfce-image-dragonboard-410c.sdcard.xz
-[DBcamerascript]:https://drive.google.com/uc?export=download&id=1XQAiTF1gGlmjgFAIcayhgns2ZRnTGVLO
-[gumstix-ov5640.dtsi]:https://drive.google.com/uc?export=download&id=1OST-i7YEL2dFJI9XOi923g5PxTiydT_X
-[gumstix-dragonboard.dts]:https://drive.google.com/uc?export=download&id=1IRGN0gAe8RDCGcHbKh4gYdciXqLHcZ
 [touchscreenribbonconnection]:https://drive.google.com/uc?export=download&id=1MxzTuzKVY6Ow0QLZNe9Zwv8ggt1N5Oa8
 [DSIconnection]:https://drive.google.com/uc?export=download&id=1UqQDlGw09q8Ule2mU_YBv40ZpUbamQrk
 [OSD 5.5" AMOLED DSI Touch Display]:https://store.gumstix.com/cameras-displays-gps/displays/osd-55-dsi-display.html
+[Dragonboard 410C]:https://developer.qualcomm.com/hardware/dragonboard-410c
 [AeroCore 2CD for Dragonboard 410C]:https://store.gumstix.com/aerocore-2cd-for-dragonboard.html
 [KaiLapTech OV5640-V4320]:https://store.gumstix.com/cameras-displays-gps/cameras/klt-ov5640.html
 [connectwifidesktop]:https://drive.google.com/uc?export=download&id=1wQaEA5u9SfyQmCFenQMvm9WTe1Mk_LPE

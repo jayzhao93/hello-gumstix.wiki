@@ -1,37 +1,32 @@
-[Desktopimage]:https://gumstix-yocto.s3.amazonaws.com/2018-04-21/raspberrypi-cm3/rocko/gumstix-xfce-image-raspberrypi-cm3.rpi-sdimg.xz
-[rpicamerascript]:https://drive.google.com/uc?export=download&id=1THBzrG_2duMrMpdZIczZ9IC3HFMqaDwh
-[KaiLapTech OV5640-V4320]:https://store.gumstix.com/cameras-displays-gps/cameras/klt-ov5640.html
-[Geppetto]:https://geppetto.gumstix.com
-[OV5640 CSI-2 Test Board]:https://geppetto.gumstix.com/#!/design/2077
-[5V/3.5A US Power Adapter]:https://store.gumstix.com/accessories/wall-adapters/5v35a-us-power-adapter.html
-[Gumstix Pi Compute FastFlash]:https://store.gumstix.com/raspberry-pi-cm-fast-flash.html
-[Instructions]:https://www.raspberrypi.org/documentation/hardware/computemodule/cm-emmc-flashing.md
-
 # Instructions for OV5640 Camera on Raspberry Pi Compute Module 3
 
-## Gumstix Hardware Involved
-#### 
-#### [KaiLapTech OV5640-V4320]
-#### [Gumstix Pi Compute FastFlash]
-## Get Software Ready - Prepare a SD card
-To prepare a SD card for the Raspberry Pi Compute Module 3:
+## Hardware
+### Camera
+- [KaiLapTech OV5640-V4320]
+### Flasher
+- [Gumstix Pi Compute FastFlash]
+## Software
+To prepare a SD card for the Raspberry Pi Compute Module 3, please follow the steps below:
 
-Follow Instructions from raspberrypi.org [HERE][Instructions] to get ready to flash the EMMC on CM3.
+1. Follow Instructions from raspberrypi.org [HERE][Instructions] to get ready to flash the EMMC on CM3.
 
-At Gumstix, we have a [Gumstix Pi Compute FastFlash] designed for you to flash the EMMC.
+Note:At Gumstix, we have a [Gumstix Pi Compute FastFlash] designed for you to flash the EMMC.
 
-Also, we offer both Yocto and Raspbian **ddable desktop image**:
+2. Download 
 
-Download 
-[HERE][Desktopimage] (contact support@gumstix.com for more recent image)
+[Yocto Desktop Image][YoctoDesktopimage]
 
-Extract the file and simply run when you have the CM3 EMMC attach to your host machine:
+[Raspbian Desktop Image][RaspbianDesktopimage]
+
+3. Extract the file 
+
+4. Run:
 ```
 $ sudo dd if=<name of the image.rpi-sdimg> of=<location of the SD card> bs=4M && sync
 ```
-Note: change ```<name of the image.rpi-sdimg>``` accordingly, ex: gumstix-xfce-image-raspberrypi-cm3.rpi-sdimg
+5. Change `<name of the image.sdcard>` to the name of the image. E.g. gumstix-xfce-image-raspberrypi-cm3.rpi-sdimg.
 
-Note: change ```<location of the SD card>``` according to your machine, ex: /dev/sdX
+6. Change `<location of the SD card>` to the name of your SD card. Run, `$ lsblk` to check, it will look something like this `/dev/sdX`
 
 This might take a while, so let's start to connect the hardware together!
 ## How to connect?
@@ -82,5 +77,13 @@ gst-launch-1.0 -v v4l2src num-buffers=1 ! 'video/x-raw,width=640,height=480,form
 gst-launch-1.0 -v v4l2src num-buffers=1 ! 'video/x-raw,width=1920,height=1080,format=UYVY,framerate=10/1' ! jpegenc ! filesink location=image01.jpeg
 ```
 
-
+[YoctoDesktopimage]:https://gumstix-yocto.s3.amazonaws.com/2018-04-21/raspberrypi-cm3/rocko/gumstix-xfce-image-raspberrypi-cm3.rpi-sdimg.xz
+[RaspbianDesktopimage]https://gumstix-raspbian.s3.amazonaws.com/2018-04-24/raspberrypi-cm3/rpi-4.14.y/2018-04-18-raspbian-stretch.img.xz
+[rpicamerascript]:https://drive.google.com/uc?export=download&id=1THBzrG_2duMrMpdZIczZ9IC3HFMqaDwh
+[KaiLapTech OV5640-V4320]:https://store.gumstix.com/cameras-displays-gps/cameras/klt-ov5640.html
+[Geppetto]:https://geppetto.gumstix.com
+[OV5640 CSI-2 Test Board]:https://geppetto.gumstix.com/#!/design/2077
+[5V/3.5A US Power Adapter]:https://store.gumstix.com/accessories/wall-adapters/5v35a-us-power-adapter.html
+[Gumstix Pi Compute FastFlash]:https://store.gumstix.com/raspberry-pi-cm-fast-flash.html
+[Instructions]:https://www.raspberrypi.org/documentation/hardware/computemodule/cm-emmc-flashing.md
 

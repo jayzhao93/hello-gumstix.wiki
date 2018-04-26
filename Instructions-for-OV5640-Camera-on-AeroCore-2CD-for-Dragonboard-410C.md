@@ -26,7 +26,7 @@ To prepare a SD card for the dragonboard, please follow the steps below:
 4. Change ```<name of the image.sdcard>``` to the name of the image. E.g. gumstix-xfce-image-dragonboard-410c.sdcard.
 
     <!--- Change this part as discussed --->
-5. Change ```<location of the SD card>``` to the name of your machine. It will look something like this `/dev/sdX`
+5. Change `<location of the SD card>` to the name of your SD card. Run, `$ lsblk` to check, it will look something like this `/dev/sdX`
 
 6. Once your SD card is ready, slide it in the SD card slot of the DragonBoard 410C.
 

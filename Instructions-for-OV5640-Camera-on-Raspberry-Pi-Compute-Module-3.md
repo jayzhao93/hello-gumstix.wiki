@@ -7,7 +7,7 @@
 [Gumstix Pi Compute FastFlash]:https://store.gumstix.com/raspberry-pi-cm-fast-flash.html
 [Instructions]:https://www.raspberrypi.org/documentation/hardware/computemodule/cm-emmc-flashing.md
 
-# OV5640 Camera Instruction on Raspberry Pi Compute Module 3
+# Instructions for OV5640 Camera on Raspberry Pi Compute Module 3
 
 ## Gumstix Hardware Involved
 #### 

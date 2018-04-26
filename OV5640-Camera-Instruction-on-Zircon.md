@@ -25,37 +25,20 @@ Extract the file and simply run when you have a clean SD card (minimum 4G) plugg
 ```
 $ sudo dd if=<name of the image.sdcard> of=<location of the SD card> bs=4M && sync
 ```
-Note: change ```<name of the image.sdcard>``` accordingly, ex: gumstix-xfce-image-imx6dqscm-1gb-gumstix.sdcard
+Note: change ```<name of the image.sdcard>``` accordingly, ex: gumstix-xfce-image-imx6dqscm-1gb-zircon.sdcard
 
 Note: change ```<location of the SD card>``` according to your machine, ex: /dev/sdX
 
 To use SD card, slide the SD card into the SD card slot.
 
-To boot up with SD card, connect USB into both "CONSOLE" and "Type-C port"
+To boot up with SD card, connect USB into both "**CONSOLE**".
 
-Open a terminal (We call this "**Terminal A**"), clone ```imx_usb_loader``` and go into the ```imx_usb_loader``` folder and build, run:
-```
-$ git clone git@github.com:boundarydevices/imx_usb_loader.git
-$ cd imx_usb_loader
-$ make
-$ wget "https://drive.google.com/uc?export=download&id=1WxHpUDVUizcLhA9rJTzTEkS3fm2WKEY6" -O u-boot.imx
-```
-Or, download ```u-boot.imx``` [HERE][u-boot.imx].
-
-Open a new terminal, connect to "CONSOLE" (We call this "**Terminal B**")
+Open a new terminal, connect to "CONSOLE" by running:
 ```
 $ sudo screen /dev/ttyUSB0 115200
 ```
 
-Power up the board while press and holding the "DNX" button (located at the back of the board) to boot up in DNX/Serial mode, release the button after the LEDs lights up.
-
-Then, run imx loader in **Terminal A**:
-```
-$ sudo ./imx_usb u-boot.imx
-```
-Note: The loader only need to run one time, to load the u-boot.imx file.
-
-The u-boot should be running now on **Terminal B**, run:
+Power up the board, stop the u-boot by press any keyboard button on your host machine, and run:
 ```
 $ setenv mmcdev 0
 $ setenv mmcroot /dev/mmcblk1p2 rootwait rw
@@ -64,37 +47,18 @@ $ boot
 
 
 ### Method 2: Flash the On-board EMMC on Zircon
-Connect USB into both "CONSOLE" and "Type-C port"
+Connect USB into both "**CONSOLE**" and "**Type-C port**"
 
-Open a terminal (We call this "**Terminal A**"), clone ```imx_usb_loader``` and go into the ```imx_usb_loader``` folder and build, run:
-```
-$ git clone git@github.com:boundarydevices/imx_usb_loader.git
-$ cd imx_usb_loader
-$ make
-$ wget "https://drive.google.com/uc?export=download&id=1WxHpUDVUizcLhA9rJTzTEkS3fm2WKEY6" -O u-boot.imx
-```
-Or, download ```u-boot.imx``` [HERE][u-boot.imx].
-
-Open a new terminal, connect to "CONSOLE" (We call this "**Terminal B**")
+Open a new terminal, connect to "CONSOLE"
 ```
 $ sudo screen /dev/ttyUSB0 115200
 ```
 
-Power up the board while press and holding the "DNX" button (located at the back of the board) to boot up in DNX/Serial mode, release the button after the LEDs lights up.
-
-Then, run imx loader in **Terminal A**:
-```
-$ sudo ./imx_usb u-boot.imx
-```
-Note: The loader only need to run one time, to load the u-boot.imx file.
-
-The u-boot should be running now on **Terminal B**, run:
+Power up the board, stop the u-boot by press any keyboard button on your host machine, and run:
 ```
 $ ums 0 mmc 2
 ```
-You should see a spinning line like this "|" "\\" "/"
-
-You should now have a /dev/sdX drive on your computer.
+You should see a spinning line like this "|" "\\" "/", and now have a /dev/sdX drive on your computer.
 
 Extract the image file you download from previous step and run:
 ```
@@ -104,7 +68,7 @@ Note: change ```<name of the image.sdcard>``` accordingly, ex: gumstix-xfce-imag
 
 Note: change ```<location of the SD card>``` according to your machine, ex: /dev/sdX
 
-This will take a while but it'll finish.  When the dd command is done, press "CTRL-C" in **Terminal B**.
+This will take a while but it'll finish.  When the dd command is done, press "CTRL-C".
 
 Finally, boot up the board with EMMC, run in u-boot:
 ```
@@ -112,9 +76,9 @@ $ run mmcboot
 ```
 ## How to connect?
 
-### Connect Cameras
+### Connect Camera
 
-On this board, there are one CSI (camera) connectors shown below, connect it with one of our OV5640 camera module sale at Gumstix.
+On this board, there are one CSI (camera) connector shown below, connect it with one of our OV5640 camera module sale at Gumstix.
 
 ![][CSIconnection]
 

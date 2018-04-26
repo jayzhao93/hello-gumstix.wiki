@@ -72,11 +72,11 @@ For display, you have 2 options
 
 2. Console with HDMI
 
-#### To use the console
+#### To use the Console
 Connect the USB-B connector located at the top-left corner of the board 
 (please refer to the image above for orientation of the board), labeled as "96 CONSOLE".
 
-#### To use the touchscreen
+#### To use the Touchscreen
 Connect the ribbon cable like the picture shown below.
 
 ![][touchscreenribbonconnection]

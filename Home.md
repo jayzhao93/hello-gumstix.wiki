@@ -1,4 +1,4 @@
-Welcome to the Gumstix Camera guide!
+JAYJAYJAYWelcome to the Gumstix Camera guide!
 
 The following file contains instructions on how to use our cameras with different
 COMs and processors we have available.

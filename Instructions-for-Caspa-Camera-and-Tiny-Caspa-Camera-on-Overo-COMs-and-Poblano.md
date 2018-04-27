@@ -9,7 +9,6 @@ Choose either
 
 ### Cameras
 Choose one of the following:
-
 - [Tiny Caspa 0.3MP 27-pin Camera Board] 
 - [Caspa™ FS] 
 - [Caspa™ VL]
@@ -23,6 +22,25 @@ Follow Instructions [HERE][Gumstix Getting Started] to get a working image based
 Connect your chosen camera using the ribbon cable provided as shown below:
 ![][caspa camera connection]
 
+#### Connect Caspa Camera (mt9v032)
+The Caspa Camera (mt9v032) is set as default in Gumstix Yocto image
+#### Connect Tiny Caspa Camera (ov7692)
+The Tiny Caspa Camera need some modification on the device tree.
+
+First, plug in the SD card you prepared, run:
+```
+# Download the source files
+$ git clone TODO
+
+# Mount the root filesystem, note change the "X" in /dev/sdX2 accroding to $ lsblk 
+# where your SD card is mounted in your machine
+$ sudo mount -t ext3 /dev/sdX2 /media/rootfs
+$ sudo cp -rf /TODO/* /media/rootfs/boot/ && sync
+
+# Unmount your rootfs partition
+$ sudo umount /media/rootfs
+```
+
 ### Connect Internet
 Depending on what board you are running, you have three options:
 
@@ -34,17 +52,22 @@ Depending on what board you are running, you have three options:
 
 To use WiFi:
 1. Power up the board.
-
 2. At console, login as `root`.
-
 3. Run:
-    ```
-    $ nano /etc/wpa_supplicant/wpa_supplicant_wlan0.conf
-    ```
-
-4. Edit your "`ssid(network name)`" and "`psk(network password)`".
-
+```
+$ nano /etc/wpa_supplicant/wpa_supplicant_wlan0.conf
+```
+4. Edit your "`ssid(network name)`" and "`psk(network password)`" and uncomment.
 5. Press `Ctrl+O` to save and `Ctrl+X` to exit.
+6. If the wifi didn't come up automatically, by checking `$ ifconfig`, run:
+```
+$ ifconfig wlan0 down
+$ ifconfig wlan0 up
+```
+7. To test wifi connection, run:
+```
+$ ping 8.8.8.8
+```
 
 ## Camera Testing Scripts
 Clone the repo for our Caspa camera source file, in there we have script `mt9v032_stream.sh` 
@@ -80,4 +103,4 @@ $ ./camera_host.sh
 [Caspa™ VL]:https://store.gumstix.com/cameras-displays-gps/cameras/caspa-vl.html
 [Poblano 43C]:https://store.gumstix.com/catalogsearch/result/?q=+poblano
 [Gumstix Getting Started]:https://www.gumstix.com/support/getting-started/
-[caspa camera connection]:https://drive.google.com/uc?export=download&id=1i3Etwl8zEKI6NKo7QzQko1KmTB_KwtbG
+[caspa camera connection]:https://drive.google.com/uc?export=download&id=1i3Etwl8zEKI6NKo7QzQko1KmTB_KwtbG "Caspa Camera on the left, Tiny Caspa Camera on the right"

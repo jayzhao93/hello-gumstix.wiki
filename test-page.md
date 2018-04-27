@@ -1,10 +1,6 @@
 
-# asdasd
-![asa][[/wiki-pics/wiki-CaspaConnection.jpg]]
-[[/wiki-pics/wiki-CaspaConnection.jpg|ALT TEXT]]
+[here](./wiki/Tiny-Caspa-dtbs/omap3-overo-alto35.dtb)
 
-242
+[here2][/Tiny-Caspa-dtbs/omap3-overo-alto35.dtb]
 
-![asa][aaa]
-
-[aaa]:"file:///wiki-CaspaConnection.jpg"
+[here3](Instructions-for-OV5640-Camera-on-Zircon.md)

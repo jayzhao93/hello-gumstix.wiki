@@ -20,7 +20,7 @@ Follow Instructions [HERE][Gumstix Getting Started] to get a working image based
 
 ### Connect Camera
 Connect your chosen camera using the ribbon cable provided as shown below:
-![][caspa camera connection]
+[[/wiki-pics/wiki-CaspaConnection.jpg|Caspa Camera Tiny Caspa Gumstix]]
 
 #### Connect Caspa Camera (mt9v032)
 The Caspa Camera (mt9v032) is set as default in Gumstix Yocto image
